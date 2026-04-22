@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+	<meta charset="UTF-8">
+	<title>火车票预订--智能旅游平台</title>
+	<link rel="stylesheet" href="css/column.css">
+	<link rel="stylesheet" href="css/basic.css">
+	<style>
+/* 火车票页面科技感样式 */
+#headline {
+    position: relative;
+    overflow: hidden;
+}
+
+#headline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(99, 102, 241, 0.6) 100%);
+    z-index: 1;
+}
+
+#headline .train-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url(../img/headline.jpg) no-repeat center/cover;
+    filter: brightness(0.5);
+    z-index: 0;
+}
+
+#headline hgroup {
+    position: relative;
+    z-index: 2;
+}
+
+#headline h2 {
+    text-shadow: 0 0 30px rgba(99, 102, 241, 0.8);
+}
+
+#headline p {
+    color: #cbd5e1;
+}
+
+/* 表单科技感样式 */
+.ticket form {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(99, 102, 241, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.ticket form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899, #6366f1);
+    background-size: 200% 100%;
+    animation: formGlow 3s linear infinite;
+}
+
+@keyframes formGlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.ticket form h2 {
+    background: linear-gradient(135deg, #f8fafc 0%, #a5b4fc 50%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+/* 票类型选择 */
+.ticket form .type {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ticket form .type span {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.ticket form .type strong {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ticket form .type strong:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+}
+
+.ticket form .type span:not(:last-child) {
+    color: #64748b;
+    cursor: pointer;
+    padding: 8px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.ticket form .type span:not(:last-child):hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: #a5b4fc;
+}
+
+/* 输入框科技感 */
+.form input {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form input::placeholder {
+    color: #64748b;
+}
+
+.form input:focus {
+    border-color: rgba(99, 102, 241, 0.8);
+    box-shadow: 
+        0 0 20px rgba(99, 102, 241, 0.3),
+        inset 0 0 20px rgba(99, 102, 241, 0.05);
+    background: rgba(30, 41, 59, 0.95);
+}
+
+.form label {
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+/* 提交按钮科技感 */
+.ticket form .right .submit {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 
+        0 4px 20px rgba(99, 102, 241, 0.5),
+        0 0 40px rgba(99, 102, 241, 0.2);
+    transition: all 0.3s ease;
+}
+
+.ticket form .right .submit:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 30px rgba(99, 102, 241, 0.6),
+        0 0 60px rgba(99, 102, 241, 0.3);
+}
+
+/* 列车列表科技感 */
+.list_news {
+    margin-top: 30px;
+}
+
+.list_news h2 {
+    background: linear-gradient(135deg, #f8fafc 0%, #a5b4fc 50%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.list_news ul {
+    background: rgba(30, 41, 59, 0.5);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.list_news ul li a {
+    color: #94a3b8;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.list_news ul li a:hover {
+    background: rgba(99, 102, 241, 0.2);
+    color: #a5b4fc;
+}
+
+.list_news ul li:nth-child(2) a {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+/* 表格科技感 */
+.list_news table {
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.list_news table thead tr {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+}
+
+.list_news table th {
+    color: #e2e8f0;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.list_news table td {
+    color: #94a3b8;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.list_news table tr:nth-child(2n) {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.list_news table tr:hover {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.list_news table td.price {
+    color: #f97316;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+}
+
+.list_news table td .reserve {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+    transition: all 0.3s ease;
+}
+
+.list_news table td .reserve:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(34, 197, 94, 0.5);
+}
+
+/* 侧边栏科技感 */
+.sidebar .sidebox {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar .sidebox h3 {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+    color: #e2e8f0;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.sidebar .tag li a {
+    background: rgba(30, 41, 59, 0.8);
+    color: #94a3b8;
+    border-radius: 8px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    transition: all 0.3s ease;
+}
+
+.sidebar .tag li a:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.sidebar .figure figure {
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar .figure figure:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+}
+
+.sidebar .figure figcaption {
+    color: #94a3b8;
+    padding: 8px;
+}
+
+.sidebar .box a {
+    background: rgba(30, 41, 59, 0.8);
+    color: #94a3b8;
+    border-radius: 8px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    transition: all 0.3s ease;
+}
+
+.sidebar .box a:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+/* 列车状态标签 */
+.train-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.train-status.on-time {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.train-status.delayed {
+    background: rgba(249, 115, 22, 0.2);
+    color: #f97316;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+/* 高速列车标签 */
+.high-speed {
+    display: inline-block;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 5px;
+}
+	</style>
+</head>
+<body>
+<header>
+	<nav id="nav">
+	<div id="logo"><img src="img/logo.png" alt="智能旅游"></div> 
+	<ul>
+		<li><a href="index.html">首页</a></li>
+		<li><a href="informations.html">旅游资讯</a></li>
+		<li class="active"><a href="train.html">火车票</a></li>
+		<li><a href="bus.html">汽车票</a></li>
+		<li><a href="ticket.html">机票订购</a></li>
+		<li><a href="scenery.html">风景欣赏</a></li>
+		<li><a href="about.html">公司简介</a></li>
+	</ul>
+	</nav>
+</header>
+<div id="headline">
+    <div class="train-bg"></div>
+    <div class="headline">
+    <hgroup>
+        <h2>火车票预订</h2>
+        <p>智能出行，轻松购票，全国铁路联网查询预订</p>
+        </hgroup>
+    </div>
+</div>
+<div id="container">
+<article class="list ticket">
+<form action="">
+    <h2>火车票预订</h2>
+    <div class="type"><span>车票类型<strong>单程</strong>往返</span></div>
+    <div class="form left">
+    <p>
+    <label for="from_station">出发车站</label>
+    <input type="text" name="from_station" placeholder="车站名或城市名">
+    </p>
+    <p>
+    <label>到达车站</label>
+    <input type="text" placeholder="车站名或城市名">
+    </p>
+    </div>
+    <div class="form center">
+    <p>
+    <label>出发日期</label>
+    <input type="text" placeholder="选择日期">
+    </p>
+    <p>
+    <label>返程日期</label>
+    <input type="text" placeholder="选择日期">
+    </p>
+    </div>
+    <div class="form right">
+    <button type="button" class="submit">查询</button>
+    </div>
+
+
+</form>
+<div class="list_news">
+<h2>热门车次</h2>
+<ul>
+    <li><a href="">热门路线：</a></li>
+    <li><a href="">北京</a></li>
+    <li><a href="">上海</a></li>
+    <li><a href="">广州</a></li>
+    <li><a href="">深圳</a></li>
+    <li><a href="">杭州</a></li>
+    <li><a href="">南京</a></li>
+    <li><a href="">成都</a></li>
+    <li><a href="">武汉</a></li>
+    <li><a href="">西安</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+    <th>车次</th>
+    <th>出发-到达</th>
+    <th>出发时间</th>
+    <th>到达时间</th>
+    <th>历时</th>
+    <th>二等座</th>
+    <th>一等座</th>
+    <th>状态</th>
+    <th>预订</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>G1<span class="high-speed">高速</span></td>
+    <td>北京南-上海虹桥</td>
+    <td>07:00</td>
+    <td>11:28</td>
+    <td>4小时28分</td>
+    <td class="price">¥553</td>
+    <td class="price">¥933</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>G81<span class="high-speed">高速</span></td>
+    <td>北京西-广州南</td>
+    <td>08:00</td>
+    <td>16:59</td>
+    <td>8小时59分</td>
+    <td class="price">¥862</td>
+    <td class="price">¥1380</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>G7553<span class="high-speed">高速</span></td>
+    <td>上海虹桥-杭州东</td>
+    <td>06:15</td>
+    <td>07:12</td>
+    <td>57分</td>
+    <td class="price">¥73</td>
+    <td class="price">¥117</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>D3057<span class="high-speed">动车</span></td>
+    <td>上海虹桥-成都东</td>
+    <td>06:05</td>
+    <td>21:31</td>
+    <td>15小时26分</td>
+    <td class="price">¥606</td>
+    <td class="price">¥969</td>
+    <td><span class="train-status delayed">晚点5分</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>G66<span class="high-speed">高速</span></td>
+    <td>广州南-北京西</td>
+    <td>10:00</td>
+    <td>18:00</td>
+    <td>8小时</td>
+    <td class="price">¥862</td>
+    <td class="price">¥1380</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>G1202<span class="high-speed">高速</span></td>
+    <td>哈尔滨西-上海虹桥</td>
+    <td>08:20</td>
+    <td>21:29</td>
+    <td>13小时9分</td>
+    <td class="price">¥971</td>
+    <td class="price">¥1556</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>G85<span class="high-speed">高速</span></td>
+    <td>上海虹桥-广州南</td>
+    <td>08:00</td>
+    <td>14:48</td>
+    <td>6小时48分</td>
+    <td class="price">¥793</td>
+    <td class="price">¥1302</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>D2281<span class="high-speed">动车</span></td>
+    <td>南京-深圳北</td>
+    <td>06:32</td>
+    <td>21:14</td>
+    <td>14小时42分</td>
+    <td class="price">¥571</td>
+    <td class="price">¥743</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+<tr>
+    <td>G2855<span class="high-speed">高速</span></td>
+    <td>西安北-成都东</td>
+    <td>08:08</td>
+    <td>12:25</td>
+    <td>4小时17分</td>
+    <td class="price">¥263</td>
+    <td class="price">¥421</td>
+    <td><span class="train-status on-time">正点</span></td>
+    <td><a href="###" class="reserve">预订</a></td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+    <td colspan="9"><a href="###" class="ticket_more">加载更多车次...</a></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</article>
+<aside class="sidebar">
+    <div class="recommend sidebox">
+    <h3>热门旅游城市</h3>
+    <div class="tag">
+    <ul>
+		<li><a href="###">北京(28)</a></li>
+		<li><a href="###">上海(35)</a></li>
+		<li><a href="###">广州(22)</a></li>
+		<li><a href="###">深圳(18)</a></li>
+		<li><a href="###">成都(25)</a></li>
+		<li><a href="###">杭州(20)</a></li>
+		<li><a href="###">西安(15)</a></li>
+		<li><a href="###">重庆(19)</a></li>
+		<li><a href="###">武汉(16)</a></li>
+		<li><a href="###">南京(14)</a></li>
+		<li><a href="###">苏州(12)</a></li>
+		<li><a href="###">厦门(11)</a></li>
+		<li><a href="###">青岛(10)</a></li>
+		<li><a href="###">大连(9)</a></li>
+		<li><a href="###">哈尔滨(8)</a></li>
+		<li><a href="###">三亚(13)</a></li>
+	</ul>
+</div>
+    </div>
+    <div class="hot sidebox">
+    <h3>热门旅游</h3>
+    <div class="figure">
+    <figure>
+    <img src="img/hot1.jpg" alt="曼谷-芭提雅6日游">
+    <figcaption>曼谷-芭提雅6日游</figcaption>
+</figure>
+<figure>
+    <img src="img/hot2.jpg" alt="马尔代夫双鱼6日游">
+    <figcaption>马尔代夫双鱼6日游</figcaption>
+</figure>
+<figure>
+    <img src="img/hot3.jpg" alt="海南双飞5日游">
+    <figcaption>海南双飞5日游</figcaption>
+</figure>
+<figure>
+    <img src="img/hot4.jpg" alt="富山大阪东京8日游">
+    <figcaption>富山大阪东京8日游</figcaption>
+    </div>
+    </div>
+    <div class="treasure sidebox">
+    <h3>出行百宝箱</h3>
+    <div class="box">
+    <a href="" class="trea1">天气预报</a>
+    <a href="" class="trea2">火车票查询</a>
+    <a href="" class="trea3">航空查询</a>
+    <a href="" class="trea4">地铁线路查询</a>
+    </div>
+    </div>
+</aside>
+</div>
+
+	<footer id="footer">
+	<div class="top">
+	<div class="block left">
+	<h3>合作伙伴</h3>
+	<hr>
+	<ul>
+		<li>途牛旅游网</li>
+		<li>驴妈妈旅游网</li>
+		<li>携程旅游</li>
+		<li>中国青年旅行社</li>
+        <li>12306官方合作伙伴</li>
+        <li>各大航空公司授权</li>
+	</ul>
+	</div>
+	<div class="block middle">
+	<h3>旅游FAQ</h3>
+	<hr>
+	<ul>
+		<li>旅游合同签订方式？</li>
+		<li>儿童价是基于什么制定的？</li>
+		<li>旅游的线路品质怎么界定的？</li>
+		<li>单房差是什么？</li>
+		<li>旅游保险有那些种类？</li>
+        <li>如何办理火车票改签退票？</li>
+	</ul>
+	</div>
+	<div class="block right">
+	<h3>联系方式</h3>
+	<hr>
+	<ul>
+		<li>微博：weibo.com/xuehua</li>
+		<li>邮件：xuehua@xuehua.com</li>
+		<li>地址：江苏盐城智能路888号</li>
+        <li>客服热线：400-888-8888</li>
+        <li>工作时间：9:00-21:00</li>
+	</ul>
+	</div>
+	
+	</div>
+	<div class="bottom">Copyright © XUEHUA 智能旅游平台| 苏ICP 备120110119 号| 旅行社经营许可证：L-YC-BK12345</div>
+	</footer>
+</body>
+</html>
