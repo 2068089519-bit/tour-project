@@ -14,6 +14,153 @@
     padding-top: 120px;
 }
 
+/* 轮播图样式 */
+.search .carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -3;
+}
+
+.search .carousel-slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.search .carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    transform: scale(1.05);
+    filter: brightness(0.6);
+}
+
+.search .carousel-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.search .carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%);
+    z-index: 1;
+}
+
+/* 轮播图指示器 */
+.search .carousel-indicators {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.search .carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.search .carousel-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.search .carousel-dot:hover {
+    background: rgba(99, 102, 241, 0.5);
+    border-color: rgba(99, 102, 241, 0.8);
+}
+
+.search .carousel-dot.active {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    border-color: transparent;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.8);
+}
+
+.search .carousel-dot.active::before {
+    background: #fff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* 轮播图导航按钮 */
+.search .carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.search .carousel-prev,
+.search .carousel-next {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(99, 102, 241, 0.5);
+    color: #e2e8f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    backdrop-filter: blur(10px);
+}
+
+.search .carousel-prev svg,
+.search .carousel-next svg {
+    width: 24px;
+    height: 24px;
+}
+
+.search .carousel-prev:hover,
+.search .carousel-next:hover {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.8), rgba(168, 85, 247, 0.8));
+    border-color: transparent;
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+}
+
+.search .carousel-prev:active,
+.search .carousel-next:active {
+    transform: scale(0.95);
+}
+
 .search::before {
     content: '';
     position: absolute;
@@ -24,6 +171,7 @@
     background: url(../img/search.jpg) no-repeat center/cover;
     filter: brightness(0.6);
     z-index: -2;
+    display: none;
 }
 
 .search::after {
@@ -35,6 +183,7 @@
     bottom: 0;
     background: linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%);
     z-index: -1;
+    display: none;
 }
 
 /* 动态网格背景 */
@@ -465,4 +614,58 @@
 .tour figure .package-badge .off {
     font-size: 10px;
     margin-top: -2px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-no-result {
+    width: 100%;
+    text-align: center;
+    padding: 80px 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.search-no-result .no-result-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 30px;
+    opacity: 0.6;
+}
+
+.search-no-result .no-result-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.search-no-result h3 {
+    font-size: 28px;
+    color: #e2e8f0;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.search-no-result p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.search-no-result p .highlight {
+    color: #a5b4fc;
+    font-weight: 600;
+}
+
+.search-no-result .suggestion {
+    color: #4ade80;
+    font-size: 14px;
+    margin-top: 20px;
 }
