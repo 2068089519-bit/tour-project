@@ -10,7 +10,43 @@
 <header>
 	<nav id="nav">
 	<div id="logo">
-		<img src="img/logo.png" alt="智能旅游">
+		<div class="logo-container">
+			<svg class="logo-icon" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<circle cx="30" cy="30" r="28" stroke="url(#logoGrad1)" stroke-width="2" fill="none" opacity="0.8"/>
+				<circle cx="30" cy="30" r="22" stroke="url(#logoGrad2)" stroke-width="1.5" fill="none" opacity="0.6"/>
+				<circle cx="30" cy="30" r="16" stroke="url(#logoGrad3)" stroke-width="1" fill="none" opacity="0.4"/>
+				<path d="M30 8 L35 22 L50 22 L38 31 L42 45 L30 37 L18 45 L22 31 L10 22 L25 22 Z" fill="url(#logoGrad4)" opacity="0.9"/>
+				<circle cx="30" cy="30" r="4" fill="#c4b5fd">
+					<animate attributeName="r" values="4;5;4" dur="2s" repeatCount="indefinite"/>
+					<animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+				</circle>
+				<defs>
+					<linearGradient id="logoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+						<stop offset="0%" stop-color="#6366f1"/>
+						<stop offset="50%" stop-color="#a855f7"/>
+						<stop offset="100%" stop-color="#ec4899"/>
+					</linearGradient>
+					<linearGradient id="logoGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+						<stop offset="0%" stop-color="#8b5cf6"/>
+						<stop offset="100%" stop-color="#6366f1"/>
+					</linearGradient>
+					<linearGradient id="logoGrad3" x1="0%" y1="100%" x2="100%" y2="0%">
+						<stop offset="0%" stop-color="#a5b4fc"/>
+						<stop offset="100%" stop-color="#c4b5fd"/>
+					</linearGradient>
+					<linearGradient id="logoGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+						<stop offset="0%" stop-color="#6366f1"/>
+						<stop offset="50%" stop-color="#8b5cf6"/>
+						<stop offset="100%" stop-color="#a855f7"/>
+					</linearGradient>
+				</defs>
+			</svg>
+			<div class="logo-text">
+				<span class="logo-main">智能旅游</span>
+				<span class="logo-sub">SMART TRAVEL</span>
+			</div>
+			<div class="logo-glow"></div>
+		</div>
 	</div> 
 	<ul>
 		<li class="active"><a href="index.html">首页</a></li>
@@ -35,6 +71,31 @@
 	</nav>
 </header>
 <div class="search">
+    <div class="carousel">
+        <div class="carousel-slides">
+            <div class="carousel-slide active" style="background-image: url('img/search.jpg');"></div>
+            <div class="carousel-slide" style="background-image: url('img/tour1.jpg');"></div>
+            <div class="carousel-slide" style="background-image: url('img/tour2.jpg');"></div>
+        </div>
+        <div class="carousel-overlay"></div>
+    </div>
+    <div class="carousel-indicators">
+        <span class="carousel-dot active" data-index="0"></span>
+        <span class="carousel-dot" data-index="1"></span>
+        <span class="carousel-dot" data-index="2"></span>
+    </div>
+    <div class="carousel-nav">
+        <button class="carousel-prev" aria-label="上一张">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <button class="carousel-next" aria-label="下一张">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+            </svg>
+        </button>
+    </div>
     <div class="grid-bg"></div>
     <div class="search-title">
         <h1>探索世界 · 智能出行</h1>
@@ -55,7 +116,7 @@
 	    <p>为您精心打造各类主题旅游套餐，满足您不同的出行需求</p>
 	</section>
     
-	<figure>
+	<figure class="tour-package" data-keywords="曼谷 芭提雅 泰国 浪漫 东南亚 海岛 6日游">
         <div class="img-wrapper">
             <img src="img/tour1.jpg" alt="曼谷芭提雅">
         </div>
@@ -74,7 +135,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="马尔代夫 蜜月 海岛 水上别墅 浮潜 浪漫 7日游 东南亚">
         <div class="img-wrapper">
             <img src="img/tour2.jpg" alt="马尔代夫">
         </div>
@@ -93,7 +154,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="海南 三亚 海岛 双飞 蜈支洲岛 亚龙湾 天涯海角 海鲜 5日游 国内">
         <div class="img-wrapper">
             <img src="img/tour3.jpg" alt="海南三亚">
         </div>
@@ -108,7 +169,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="日本 东京 大阪 亲子 迪士尼 环球影城 8日游 亚洲">
         <div class="img-wrapper">
             <img src="img/tour4.jpg" alt="日本东京">
         </div>
@@ -127,7 +188,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="云南 大理 丽江 昆明 玉龙雪山 洱海 古城 民族 6日游 国内">
         <div class="img-wrapper">
             <img src="img/tour5.jpg" alt="云南丽江">
         </div>
@@ -142,7 +203,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="欧洲 法国 巴黎 瑞士 意大利 罗马 卢浮宫 雪山 10日游 法瑞意">
         <div class="img-wrapper">
             <img src="img/tour6.jpg" alt="欧洲法瑞意">
         </div>
@@ -161,7 +222,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="桂林 阳朔 漓江 山水 漂流 西街 十里画廊 4日游 国内">
         <div class="img-wrapper">
             <img src="img/tour7.jpg" alt="桂林阳朔">
         </div>
@@ -176,7 +237,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="新西兰 南北岛 霍比特 米尔福德峡湾 皇后镇 冰川 探险 12日游 大洋洲">
         <div class="img-wrapper">
             <img src="img/tour8.jpg" alt="新西兰">
         </div>
@@ -195,7 +256,7 @@
 		</figcaption>
 	</figure>
     
-	<figure>
+	<figure class="tour-package" data-keywords="厦门 鼓浪屿 厦门大学 曾厝垵 文艺 3日游 国内 周末">
         <div class="img-wrapper">
             <img src="img/tour9.jpg" alt="厦门鼓浪屿">
         </div>

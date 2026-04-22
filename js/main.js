@@ -315,14 +315,86 @@
     function initSearchFunction() {
         const searchInput = document.querySelector('.search .input');
         const searchButton = document.querySelector('.search .button');
+        const tourPackages = document.querySelectorAll('.tour-package');
+        const tourSection = document.querySelector('.tour');
+
+        let noResultMessage = null;
+
+        function showNoResultMessage(query) {
+            if (noResultMessage) {
+                noResultMessage.remove();
+            }
+            noResultMessage = document.createElement('div');
+            noResultMessage.className = 'search-no-result';
+            noResultMessage.innerHTML = `
+                <div class="no-result-icon">
+                    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="30" cy="30" r="25" stroke="#64748b" stroke-width="2" fill="none" opacity="0.5"/>
+                        <circle cx="30" cy="30" r="18" stroke="#64748b" stroke-width="1.5" fill="none" opacity="0.3"/>
+                        <path d="M40 40 L52 52" stroke="#64748b" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <circle cx="30" cy="30" r="8" fill="#64748b" opacity="0.2"/>
+                    </svg>
+                </div>
+                <h3>未找到相关旅游套餐</h3>
+                <p>没有找到与 "<span class="highlight">${query}</span>" 相关的旅游套餐</p>
+                <p class="suggestion">试试搜索：三亚、日本、欧洲、云南、海岛</p>
+            `;
+            tourSection.appendChild(noResultMessage);
+        }
+
+        function hideNoResultMessage() {
+            if (noResultMessage) {
+                noResultMessage.remove();
+                noResultMessage = null;
+            }
+        }
+
+        function performSearch(query) {
+            if (!query) {
+                tourPackages.forEach(pkg => {
+                    pkg.style.display = 'block';
+                    pkg.style.animation = 'fadeIn 0.5s ease';
+                });
+                hideNoResultMessage();
+                return;
+            }
+
+            const lowerQuery = query.toLowerCase();
+            let foundResults = false;
+
+            tourPackages.forEach(pkg => {
+                const keywords = pkg.dataset.keywords || '';
+                const title = pkg.querySelector('.title')?.textContent || '';
+                const desc = pkg.querySelector('.desc')?.textContent || '';
+
+                const searchText = (keywords + ' ' + title + ' ' + desc).toLowerCase();
+                
+                if (searchText.includes(lowerQuery)) {
+                    pkg.style.display = 'block';
+                    pkg.style.animation = 'fadeIn 0.5s ease';
+                    foundResults = true;
+                } else {
+                    pkg.style.display = 'none';
+                }
+            });
+
+            if (foundResults) {
+                hideNoResultMessage();
+                showToast(`找到 ${document.querySelectorAll('.tour-package[style*="display: block"]').length} 个相关套餐`, 'success');
+            } else {
+                showNoResultMessage(query);
+                showToast('未找到相关旅游套餐', 'warning');
+            }
+        }
 
         if (searchInput && searchButton) {
             searchButton.addEventListener('click', function() {
                 const query = searchInput.value.trim();
                 if (query) {
-                    showToast(`正在搜索: ${query}`, 'info');
+                    performSearch(query);
                 } else {
                     showToast('请输入搜索内容', 'warning');
+                    performSearch('');
                 }
             });
 
@@ -331,6 +403,105 @@
                     searchButton.click();
                 }
             });
+
+            searchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                if (!query) {
+                    performSearch('');
+                }
+            });
+        }
+    }
+
+    function initCarousel() {
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+        
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        const autoPlayInterval = 3000;
+        let autoPlayTimer = null;
+
+        function goToSlide(index) {
+            if (index < 0) {
+                index = totalSlides - 1;
+            } else if (index >= totalSlides) {
+                index = 0;
+            }
+
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === index) {
+                    dot.classList.add('active');
+                }
+            });
+
+            currentIndex = index;
+        }
+
+        function nextSlide() {
+            goToSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentIndex - 1);
+        }
+
+        function startAutoPlay() {
+            autoPlayTimer = setInterval(nextSlide, autoPlayInterval);
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayTimer) {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+            }
+        }
+
+        function resetAutoPlay() {
+            stopAutoPlay();
+            startAutoPlay();
+        }
+
+        if (slides.length > 0) {
+            goToSlide(0);
+            startAutoPlay();
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function() {
+                    prevSlide();
+                    resetAutoPlay();
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function() {
+                    nextSlide();
+                    resetAutoPlay();
+                });
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    goToSlide(index);
+                    resetAutoPlay();
+                });
+            });
+
+            const carousel = document.querySelector('.carousel');
+            if (carousel) {
+                carousel.addEventListener('mouseenter', stopAutoPlay);
+                carousel.addEventListener('mouseleave', startAutoPlay);
+            }
         }
     }
 
@@ -338,6 +509,7 @@
         initAuthButtons();
         initFlightTypeToggle();
         initSearchFunction();
+        initCarousel();
     });
 
     window.TourApp = {
