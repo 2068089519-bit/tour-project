@@ -505,11 +505,281 @@
         }
     }
 
+    function initInformationFilters() {
+        const infosLeft = document.querySelector('.infos_left');
+        const infosRight = document.querySelector('.infos_right');
+        const tourFigures = document.querySelectorAll('.tour');
+        
+        if (!infosLeft || !infosRight || tourFigures.length === 0) return;
+
+        let currentCategory = 'limited';
+        let currentSort = 'recommend';
+
+        function parsePrice(priceStr) {
+            const match = priceStr.match(/[\d,]+/);
+            if (match) {
+                return parseInt(match[0].replace(/,/g, ''), 10);
+            }
+            return 0;
+        }
+
+        function parseDiscount(discountStr) {
+            const match = discountStr.match(/[\d.]+/);
+            if (match) {
+                return parseFloat(match[0]);
+            }
+            return 10;
+        }
+
+        function prepareTourData() {
+            tourFigures.forEach((figure, index) => {
+                const priceEl = figure.querySelector('.buy .price strong');
+                const discEl = figure.querySelector('.disc span');
+                
+                const price = priceEl ? parsePrice(priceEl.textContent) : 0;
+                const discount = discEl ? parseDiscount(discEl.textContent) : 10;
+                
+                figure.dataset.price = price;
+                figure.dataset.discount = discount;
+                figure.dataset.index = index;
+                
+                figure.dataset.category = 'all';
+                if (discount < 7) {
+                    figure.dataset.category = 'hot';
+                }
+                if (discount < 5) {
+                    figure.dataset.category = 'limited';
+                }
+            });
+        }
+
+        function filterAndSortTours() {
+            let filteredTours = Array.from(tourFigures);
+            
+            if (currentCategory === 'limited') {
+                filteredTours = filteredTours.filter(f => f.dataset.category === 'limited' || f.dataset.category === 'hot');
+            } else if (currentCategory === 'hot') {
+                filteredTours = filteredTours.filter(f => f.dataset.category === 'hot' || f.dataset.category === 'all');
+            }
+            
+            if (currentSort === 'discount') {
+                filteredTours.sort((a, b) => parseFloat(a.dataset.discount) - parseFloat(b.dataset.discount));
+            } else if (currentSort === 'price') {
+                filteredTours.sort((a, b) => parseInt(a.dataset.price) - parseInt(b.dataset.price));
+            } else {
+                filteredTours.sort((a, b) => parseInt(a.dataset.index) - parseInt(b.dataset.index));
+            }
+            
+            const parent = tourFigures[0].parentNode;
+            filteredTours.forEach(figure => {
+                parent.appendChild(figure);
+                figure.style.display = 'block';
+            });
+            
+            if (filteredTours.length === 0) {
+                showToast('暂无符合条件的旅游套餐', 'info');
+            } else {
+                showToast(`已筛选 ${filteredTours.length} 个旅游套餐`, 'success');
+            }
+        }
+
+        function updateLeftButtons(activeIndex) {
+            const leftLinks = infosLeft.querySelectorAll('a');
+            leftLinks.forEach((link, index) => {
+                if (index === activeIndex) {
+                    link.parentNode.style.background = '#fff';
+                    link.parentNode.style.borderTop = '2px solid #458b00';
+                    link.style.color = '#458b00';
+                } else {
+                    link.parentNode.style.background = '#eee';
+                    link.parentNode.style.borderTop = 'none';
+                    link.style.color = '#666';
+                }
+            });
+        }
+
+        function updateRightButtons(activeClass) {
+            const rightLinks = infosRight.querySelectorAll('a');
+            rightLinks.forEach(link => {
+                if (link.classList.contains(activeClass)) {
+                    link.classList.add('selected');
+                } else {
+                    link.classList.remove('selected');
+                }
+            });
+        }
+
+        const leftLinks = infosLeft.querySelectorAll('a');
+        leftLinks.forEach((link, index) => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (index === 0) {
+                    currentCategory = 'limited';
+                } else {
+                    currentCategory = 'hot';
+                }
+                updateLeftButtons(index);
+                filterAndSortTours();
+            });
+        });
+
+        const rightLinks = infosRight.querySelectorAll('a');
+        rightLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const text = link.textContent.trim();
+                if (text === '推荐') {
+                    currentSort = 'recommend';
+                } else if (text === '折扣') {
+                    currentSort = 'discount';
+                } else if (text === '价格') {
+                    currentSort = 'price';
+                }
+                
+                rightLinks.forEach(l => l.classList.remove('selected'));
+                link.classList.add('selected');
+                filterAndSortTours();
+            });
+        });
+
+        prepareTourData();
+    }
+
+    function initTicketBooking() {
+        const ticketForms = document.querySelectorAll('.ticket form');
+        const reserveButtons = document.querySelectorAll('.reserve');
+        const ticketMoreLinks = document.querySelectorAll('.ticket_more');
+        const typeToggles = document.querySelectorAll('.ticket form .type');
+
+        typeToggles.forEach(toggle => {
+            const strong = toggle.querySelector('strong');
+            const span = toggle.querySelector('span');
+            if (!strong || !span) return;
+
+            const originalHTML = span.innerHTML;
+            let isOneWay = true;
+
+            function updateToggleUI() {
+                if (isOneWay) {
+                    strong.textContent = '单程';
+                    strong.style.background = 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)';
+                    strong.style.color = '#fff';
+                } else {
+                    strong.textContent = '往返';
+                    strong.style.background = 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)';
+                    strong.style.color = '#fff';
+                }
+            }
+
+            strong.addEventListener('click', function() {
+                isOneWay = !isOneWay;
+                updateToggleUI();
+                showToast(isOneWay ? '已切换为单程' : '已切换为往返', 'info');
+            });
+        });
+
+        ticketForms.forEach(form => {
+            const submitBtn = form.querySelector('.submit');
+            if (!submitBtn) return;
+
+            submitBtn.addEventListener('click', function() {
+                const inputs = form.querySelectorAll('input');
+                let allFilled = true;
+                let query = '';
+
+                inputs.forEach((input, index) => {
+                    const value = input.value.trim();
+                    if (index < 3 && !value) {
+                        allFilled = false;
+                    }
+                    if (value) {
+                        query += value + ' ';
+                    }
+                });
+
+                if (!allFilled) {
+                    showToast('请填写出发地、目的地和日期', 'warning');
+                    return;
+                }
+
+                showToast(`正在查询: ${query.trim()}`, 'info');
+                
+                setTimeout(() => {
+                    showToast('查询成功！已为您找到合适的班次', 'success');
+                }, 800);
+            });
+
+            inputs.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitBtn.click();
+                }
+            });
+        });
+
+        reserveButtons.forEach(btn => {
+            if (btn.textContent === '已满' || btn.style.cursor === 'not-allowed') {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showToast('该班次已满，请选择其他班次', 'warning');
+                });
+            } else {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    if (!storage.isLoggedIn()) {
+                        showToast('请先登录后再预订', 'warning');
+                        setTimeout(() => {
+                            openModal('login');
+                        }, 1000);
+                        return;
+                    }
+
+                    const row = btn.closest('tr');
+                    let details = '';
+                    
+                    const cells = row.querySelectorAll('td');
+                    if (cells.length > 0) {
+                        details = Array.from(cells).slice(0, -1).map(cell => cell.textContent.trim()).join(' | ');
+                    }
+
+                    showToast(`预订成功！\n${details}\n订单已发送至您的邮箱`, 'success');
+                });
+            }
+        });
+
+        ticketMoreLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('正在加载更多班次...', 'info');
+                
+                setTimeout(() => {
+                    showToast('已加载全部班次', 'success');
+                }, 1000);
+            });
+        });
+
+        const hotCityLinks = document.querySelectorAll('.list_news ul li a');
+        hotCityLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const cityName = this.textContent.trim();
+                
+                const fromInput = document.querySelector('.ticket form input[placeholder*="车站"], .ticket form input[placeholder*="城市"]');
+                if (fromInput && cityName !== '热门路线：' && cityName !== '热门城市：') {
+                    fromInput.value = cityName;
+                    showToast(`已选择城市: ${cityName}`, 'info');
+                }
+            });
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
         initAuthButtons();
         initFlightTypeToggle();
         initSearchFunction();
         initCarousel();
+        initInformationFilters();
+        initTicketBooking();
     });
 
     window.TourApp = {

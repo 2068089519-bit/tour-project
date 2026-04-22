@@ -77,61 +77,61 @@ nav #logo {
 	float:left;
     display: flex;
     align-items: center;
-    padding: 8px 0;
+    padding: 5px 0;
     position: relative;
+    height: 60px;
+    overflow: hidden;
 }
 
 nav #logo .logo-container {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     position: relative;
     cursor: pointer;
     transition: all 0.3s ease;
+    height: 100%;
 }
 
 nav #logo .logo-container:hover {
-    transform: scale(1.03);
+    transform: scale(1.02);
 }
 
 nav #logo .logo-icon {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
     position: relative;
     z-index: 2;
-    filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.6));
-    animation: logoFloat 3s ease-in-out infinite;
-}
-
-@keyframes logoFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
+    filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+    flex-shrink: 0;
 }
 
 nav #logo .logo-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     position: relative;
     z-index: 2;
 }
 
 nav #logo .logo-main {
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     background: linear-gradient(135deg, #f8fafc 0%, #a5b4fc 50%, #c4b5fd 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    line-height: 1.2;
 }
 
 nav #logo .logo-sub {
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: 9px;
+    letter-spacing: 2px;
     color: #64748b;
     font-weight: 500;
+    line-height: 1.2;
 }
 
 nav #logo .logo-glow {
@@ -152,14 +152,9 @@ nav #logo .logo-container:hover .logo-glow {
 }
 
 nav #logo img {
-    height: 50px;
-    filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.5));
+    height: 45px;
+    filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.5));
     transition: all 0.3s ease;
-}
-
-nav #logo:hover img {
-    filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.8));
-    transform: scale(1.05);
 }
 
 nav ul{
