@@ -7,6 +7,11 @@
 	height:600px;
 	position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 120px;
 }
 
 .search::before {
@@ -50,10 +55,7 @@
 	width:700px;
 	height:80px;
 	background: rgba(15, 23, 42, 0.85);
-	position: absolute;
-	top:50%;
-	left:50%;
-	margin:-40px 0px 0px -350px;
+	position: relative;
 	border-radius:16px;
     border: 1px solid rgba(99, 102, 241, 0.3);
     backdrop-filter: blur(20px);
@@ -62,6 +64,10 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.05),
         0 0 40px rgba(99, 102, 241, 0.1);
     z-index: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 15px;
 }
 
 /* 科技感发光边框 */
@@ -86,11 +92,7 @@
 }
 
 .search .input-wrapper {
-    position: absolute;
-    top: 50%;
-    left: 20px;
-    transform: translateY(-50%);
-    width: 500px;
+    flex: 1;
     z-index: 2;
 }
 
@@ -123,10 +125,7 @@
 .button {
 	width: 130px;
     height: 48px;
-    position: absolute;
-    top: 50%;
-    right: 20px;
-    transform: translateY(-50%);
+    flex-shrink: 0;
     border-radius:10px;
     background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
     line-height: 48px;
@@ -145,24 +144,25 @@
 }
 
 .button:hover {
-    transform: translateY(-50%) scale(1.05);
+    transform: scale(1.05);
     box-shadow: 
         0 6px 25px rgba(99, 102, 241, 0.5),
         0 0 50px rgba(99, 102, 241, 0.3);
 }
 
 .button:active {
-    transform: translateY(-50%) scale(0.98);
+    transform: scale(0.98);
 }
 
 /* 搜索区域标题 */
 .search .search-title {
-    position: absolute;
-    top: 30%;
-    left: 50%;
-    transform: translateX(-50%);
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
     text-align: center;
     z-index: 1;
+    margin-bottom: 40px;
 }
 
 .search .search-title h1 {
@@ -184,12 +184,17 @@
 
 /* 科技感旅游套餐区域 */
 .tour {
-	width:1263px;
+	width:100%;
+	max-width: 1400px;
 	min-height:1200px;
 	color:#94a3b8;
 	margin:30px auto 0 auto;
-	padding:40px 0;
+	padding:40px 20px;
     position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
 }
 
 .tour::before {
@@ -209,6 +214,7 @@
 	text-align: center;
     margin-bottom: 50px;
     position: relative;
+    width: 100%;
 }
 
 .news .title-wrapper {
@@ -255,8 +261,8 @@
 	text-align: center;
 	width:390px;
 	background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
-	display: inline-block;
-	margin:15px;
+	display: block;
+	margin: 0;
 	border-radius: 20px;
 	letter-spacing: 1px;
     border: 1px solid rgba(99, 102, 241, 0.2);
@@ -266,6 +272,7 @@
         0 0 0 1px rgba(99, 102, 241, 0.05);
     transition: all 0.4s ease;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .tour figure::before {
