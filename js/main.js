@@ -1,0 +1,348 @@
+(function() {
+    'use strict';
+
+    const storage = {
+        users: JSON.parse(localStorage.getItem('tour_users') || '[]'),
+        currentUser: JSON.parse(localStorage.getItem('tour_current_user') || 'null'),
+        
+        save() {
+            localStorage.setItem('tour_users', JSON.stringify(this.users));
+            localStorage.setItem('tour_current_user', JSON.stringify(this.currentUser));
+        },
+        
+        register(username, password, email) {
+            if (this.users.find(u => u.username === username)) {
+                return { success: false, message: '用户名已存在' };
+            }
+            if (this.users.find(u => u.email === email)) {
+                return { success: false, message: '邮箱已被注册' };
+            }
+            const user = {
+                id: Date.now(),
+                username,
+                password,
+                email,
+                createdAt: new Date().toISOString()
+            };
+            this.users.push(user);
+            this.save();
+            return { success: true, message: '注册成功', user };
+        },
+        
+        login(username, password) {
+            const user = this.users.find(u => u.username === username && u.password === password);
+            if (user) {
+                this.currentUser = { id: user.id, username: user.username, email: user.email };
+                this.save();
+                return { success: true, message: '登录成功', user: this.currentUser };
+            }
+            return { success: false, message: '用户名或密码错误' };
+        },
+        
+        logout() {
+            this.currentUser = null;
+            this.save();
+        },
+        
+        isLoggedIn() {
+            return this.currentUser !== null;
+        },
+        
+        getCurrentUser() {
+            return this.currentUser;
+        }
+    };
+
+    function initAuthButtons() {
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const userInfo = document.getElementById('user-info');
+        const usernameSpan = document.getElementById('username');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        function updateAuthUI() {
+            if (storage.isLoggedIn()) {
+                const user = storage.getCurrentUser();
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (registerBtn) registerBtn.style.display = 'none';
+                if (userInfo) userInfo.style.display = 'flex';
+                if (usernameSpan) usernameSpan.textContent = user.username;
+            } else {
+                if (loginBtn) loginBtn.style.display = 'block';
+                if (registerBtn) registerBtn.style.display = 'block';
+                if (userInfo) userInfo.style.display = 'none';
+            }
+        }
+
+        updateAuthUI();
+
+        if (loginBtn) {
+            loginBtn.addEventListener('click', function() {
+                openModal('login');
+            });
+        }
+
+        if (registerBtn) {
+            registerBtn.addEventListener('click', function() {
+                openModal('register');
+            });
+        }
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                storage.logout();
+                updateAuthUI();
+                showToast('已退出登录', 'success');
+            });
+        }
+    }
+
+    function openModal(type) {
+        const existingModal = document.querySelector('.auth-modal');
+        if (existingModal) existingModal.remove();
+
+        const modal = document.createElement('div');
+        modal.className = 'auth-modal';
+        
+        if (type === 'login') {
+            modal.innerHTML = `
+                <div class="modal-overlay" id="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>用户登录</h2>
+                        <button class="modal-close" id="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="login-username">用户名</label>
+                                <input type="text" id="login-username" name="username" placeholder="请输入用户名" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">密码</label>
+                                <input type="password" id="login-password" name="password" placeholder="请输入密码" required>
+                            </div>
+                            <div class="form-error" id="login-error"></div>
+                            <button type="submit" class="submit-btn">登录</button>
+                        </form>
+                        <div class="modal-footer">
+                            <p>还没有账号？<a href="#" id="switch-to-register">立即注册</a></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            modal.innerHTML = `
+                <div class="modal-overlay" id="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>用户注册</h2>
+                        <button class="modal-close" id="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label for="register-username">用户名</label>
+                                <input type="text" id="register-username" name="username" placeholder="请输入用户名（4-20个字符）" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">邮箱</label>
+                                <input type="email" id="register-email" name="email" placeholder="请输入邮箱地址" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">密码</label>
+                                <input type="password" id="register-password" name="password" placeholder="请输入密码（6-20个字符）" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm">确认密码</label>
+                                <input type="password" id="register-confirm" name="confirm" placeholder="请再次输入密码" required>
+                            </div>
+                            <div class="form-error" id="register-error"></div>
+                            <button type="submit" class="submit-btn">注册</button>
+                        </form>
+                        <div class="modal-footer">
+                            <p>已有账号？<a href="#" id="switch-to-login">立即登录</a></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.body.appendChild(modal);
+        document.body.style.overflow = 'hidden';
+
+        const overlay = document.getElementById('modal-overlay');
+        const closeBtn = document.getElementById('modal-close');
+
+        function closeModal() {
+            modal.remove();
+            document.body.style.overflow = '';
+        }
+
+        overlay.addEventListener('click', closeModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        const switchToRegister = document.getElementById('switch-to-register');
+        const switchToLogin = document.getElementById('switch-to-login');
+
+        if (switchToRegister) {
+            switchToRegister.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeModal();
+                openModal('register');
+            });
+        }
+
+        if (switchToLogin) {
+            switchToLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeModal();
+                openModal('login');
+            });
+        }
+
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('login-username').value.trim();
+                const password = document.getElementById('login-password').value;
+                const errorEl = document.getElementById('login-error');
+
+                const result = storage.login(username, password);
+                if (result.success) {
+                    closeModal();
+                    initAuthButtons();
+                    showToast('登录成功，欢迎回来！', 'success');
+                } else {
+                    errorEl.textContent = result.message;
+                    errorEl.style.display = 'block';
+                }
+            });
+        }
+
+        if (registerForm) {
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('register-username').value.trim();
+                const email = document.getElementById('register-email').value.trim();
+                const password = document.getElementById('register-password').value;
+                const confirm = document.getElementById('register-confirm').value;
+                const errorEl = document.getElementById('register-error');
+
+                if (username.length < 4 || username.length > 20) {
+                    errorEl.textContent = '用户名需要4-20个字符';
+                    errorEl.style.display = 'block';
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    errorEl.textContent = '请输入有效的邮箱地址';
+                    errorEl.style.display = 'block';
+                    return;
+                }
+
+                if (password.length < 6 || password.length > 20) {
+                    errorEl.textContent = '密码需要6-20个字符';
+                    errorEl.style.display = 'block';
+                    return;
+                }
+
+                if (password !== confirm) {
+                    errorEl.textContent = '两次输入的密码不一致';
+                    errorEl.style.display = 'block';
+                    return;
+                }
+
+                const result = storage.register(username, password, email);
+                if (result.success) {
+                    closeModal();
+                    storage.login(username, password);
+                    initAuthButtons();
+                    showToast('注册成功，已自动登录！', 'success');
+                } else {
+                    errorEl.textContent = result.message;
+                    errorEl.style.display = 'block';
+                }
+            });
+        }
+    }
+
+    function showToast(message, type = 'info') {
+        const existingToast = document.querySelector('.toast');
+        if (existingToast) existingToast.remove();
+
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => toast.classList.add('show'), 10);
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    function initFlightTypeToggle() {
+        const typeSpan = document.querySelector('.ticket form .type span');
+        if (!typeSpan) return;
+
+        const单程 = typeSpan.querySelector('strong');
+        const往返 = typeSpan.childNodes[typeSpan.childNodes.length - 1];
+
+        if (!单程 || !往返) return;
+
+        let is单程 = true;
+
+        单程.addEventListener('click', function() {
+            is单程 = true;
+            单程.style.background = '#458b00';
+            单程.style.color = '#fff';
+        });
+
+        往返.addEventListener('click', function() {
+            is单程 = false;
+            单程.style.background = '#eee';
+            单程.style.color = '#666';
+        });
+    }
+
+    function initSearchFunction() {
+        const searchInput = document.querySelector('.search .input');
+        const searchButton = document.querySelector('.search .button');
+
+        if (searchInput && searchButton) {
+            searchButton.addEventListener('click', function() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    showToast(`正在搜索: ${query}`, 'info');
+                } else {
+                    showToast('请输入搜索内容', 'warning');
+                }
+            });
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchButton.click();
+                }
+            });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initAuthButtons();
+        initFlightTypeToggle();
+        initSearchFunction();
+    });
+
+    window.TourApp = {
+        storage,
+        openModal,
+        showToast
+    };
+})();
