@@ -2,17 +2,19 @@
 <html lang="zh-cn">
 <head>
 	<meta charset="UTF-8">
-	<title>首页--旅游网站</title>
+	<title>首页--智能旅游平台</title>
 	<link rel="stylesheet" href="css/style.css">
 	<link rel="stylesheet" href="css/basic.css">
 </head>
 <body>
 <header>
 	<nav id="nav">
-	<div id="logo"><img src="img/logo.png" alt=""></div> 
+	<div id="logo"><img src="img/logo.png" alt="智能旅游"></div> 
 	<ul>
 		<li class="active"><a href="index.html">首页</a></li>
 		<li><a href="informations.html">旅游资讯</a></li>
+		<li><a href="train.html">火车票</a></li>
+		<li><a href="bus.html">汽车票</a></li>
 		<li><a href="ticket.html">机票订购</a></li>
 		<li><a href="scenery.html">风景欣赏</a></li>
 		<li><a href="about.html">公司简介</a></li>
@@ -20,124 +22,181 @@
 	</nav>
 </header>
 <div class="search">
-    <div class="center"></div>
-    <input class="input" type="text" placeholder="请输入陆游景点或城市">
-    <div class="button">搜索</div>
+    <div class="grid-bg"></div>
+    <div class="search-title">
+        <h1>探索世界 · 智能出行</h1>
+        <p>全球精选旅游套餐 · 一站式票务服务 · 开启您的完美旅程</p>
     </div>
+    <div class="center"></div>
+    <div class="input-wrapper">
+        <input class="input" type="text" placeholder="请输入旅游目的地或城市">
+    </div>
+    <div class="button">搜索</div>
+</div>
 <div class="tour">
 	<section class="news">
-	<h2>热门旅游</h2>
-	<p>国内旅游、国外旅游、自助旅游、自驾旅游、油轮签证、主题旅游等各种最新热门旅游推荐</p>
+        <div class="title-wrapper">
+            <h2>精选旅游套餐</h2>
+        </div>
+	    <p>为您精心打造各类主题旅游套餐，满足您不同的出行需求</p>
 	</section>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour1.jpg" alt="曼谷芭提雅">
+        </div>
+        <div class="type hot">热卖套餐</div>
+        <div class="package-badge">
+            <span class="discount">8折</span>
+            <span class="off">特惠</span>
+        </div>
+		<figcaption>
+            <strong class="title">曼谷-芭提雅6日浪漫套餐</strong>
+            <div class="desc">包团特惠，超丰富景点，升级1晚国五酒店，无自费项目，更赠送600元/成人自费券</div>
+			<div class="info">
+                <em class="sat">满意度 95%</em>
+				<span class="price">￥ <strong>2864</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour2.jpg" alt="马尔代夫">
+        </div>
+        <div class="type">蜜月套餐</div>
+        <div class="package-badge">
+            <span class="discount">9折</span>
+            <span class="off">优惠</span>
+        </div>
+		<figcaption>
+            <strong class="title">马尔代夫7日蜜月套餐</strong>
+            <div class="desc">水上别墅浪漫之旅，含早晚餐，快艇接送，赠日落巡航和浮潜体验</div>
+			<div class="info">
+                <em class="sat">满意度 98%</em>
+				<span class="price">￥ <strong>8999</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour3.jpg" alt="海南三亚">
+        </div>
+        <div class="type sale">限时特惠</div>
+		<figcaption>
+            <strong class="title">海南三亚5日海岛套餐</strong>
+            <div class="desc">双飞往返，蜈支洲岛+亚龙湾+天涯海角，含接机服务和特色海鲜餐</div>
+			<div class="info">
+                <em class="sat">满意度 92%</em>
+				<span class="price">￥ <strong>3580</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour4.jpg" alt="日本东京">
+        </div>
+        <div class="type">亲子套餐</div>
+        <div class="package-badge">
+            <span class="discount">立减</span>
+            <span class="off">500</span>
+        </div>
+		<figcaption>
+            <strong class="title">日本东京大阪8日亲子套餐</strong>
+            <div class="desc">东京迪士尼+环球影城，含中文导游，亲子主题酒店，赠JR通票</div>
+			<div class="info">
+                <em class="sat">满意度 96%</em>
+				<span class="price">￥ <strong>12800</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour5.jpg" alt="云南丽江">
+        </div>
+        <div class="type">国内精品</div>
+		<figcaption>
+            <strong class="title">云南大理丽江6日深度套餐</strong>
+            <div class="desc">昆明-大理-丽江连线游，玉龙雪山+洱海游船+丽江古城，含民族特色表演</div>
+			<div class="info">
+                <em class="sat">满意度 94%</em>
+				<span class="price">￥ <strong>2680</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour6.jpg" alt="欧洲法瑞意">
+        </div>
+        <div class="type hot">爆款套餐</div>
+        <div class="package-badge">
+            <span class="discount">7折</span>
+            <span class="off">特惠</span>
+        </div>
+		<figcaption>
+            <strong class="title">法瑞意经典10日欧洲套餐</strong>
+            <div class="desc">巴黎+瑞士+意大利三国连游，卢浮宫+凡尔赛宫+罗马斗兽场，含瑞士雪山</div>
+			<div class="info">
+                <em class="sat">满意度 97%</em>
+				<span class="price">￥ <strong>19800</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour7.jpg" alt="桂林阳朔">
+        </div>
+        <div class="type">山水套餐</div>
+		<figcaption>
+            <strong class="title">桂林阳朔4日山水套餐</strong>
+            <div class="desc">漓江竹筏漂流+阳朔西街+十里画廊，含印象刘三姐演出和桂林米粉体验</div>
+			<div class="info">
+                <em class="sat">满意度 91%</em>
+				<span class="price">￥ <strong>1580</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour8.jpg" alt="新西兰">
+        </div>
+        <div class="type">探险套餐</div>
+        <div class="package-badge">
+            <span class="discount">赠</span>
+            <span class="off">签证</span>
+        </div>
+		<figcaption>
+            <strong class="title">新西兰南北岛12日探险套餐</strong>
+            <div class="desc">霍比特人村+米尔福德峡湾+皇后镇天空缆车，含冰川徒步和萤火虫洞</div>
+			<div class="info">
+                <em class="sat">满意度 99%</em>
+				<span class="price">￥ <strong>28800</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
+    
 	<figure>
-	<img src="img/tour1.jpg" alt="">
-	<figcaption>
-	<strong class="title"> &lt;曼谷-芭提雅6日游&gt;</strong> 包团特惠，超丰富景点，升级1晚国五，无自费，更赠送600元/成人自费券
-	<div class="info">
-	    <em class="sat">满意度 77%</em>
-		<span class="price">￥ <strong>2864</strong> 起</span>
-	</div>
-	<div class="type">国内长线</div>
-
-	</figcaption>
+        <div class="img-wrapper">
+            <img src="img/tour9.jpg" alt="厦门鼓浪屿">
+        </div>
+        <div class="type sale">周末特惠</div>
+		<figcaption>
+            <strong class="title">厦门鼓浪屿3日文艺套餐</strong>
+            <div class="desc">鼓浪屿一日游+厦门大学+曾厝垵，含鼓浪屿船票和网红咖啡厅下午茶</div>
+			<div class="info">
+                <em class="sat">满意度 93%</em>
+				<span class="price">￥ <strong>980</strong> 起</span>
+			</div>
+		</figcaption>
 	</figure>
-	</div>
+    
+</div>
 	<footer id="footer">
 	<div class="top">
 	<div class="block left">
@@ -147,9 +206,10 @@
 		<li>途牛旅游网</li>
 		<li>驴妈妈旅游网</li>
 		<li>携程旅游</li>
-		<li>中国去青年旅行社</li>
+		<li>中国青年旅行社</li>
+        <li>12306官方合作伙伴</li>
+        <li>各大航空公司授权</li>
 	</ul>
-
 	</div>
 	<div class="block middle">
 	<h3>旅游FAQ</h3>
@@ -160,6 +220,7 @@
 		<li>旅游的线路品质怎么界定的？</li>
 		<li>单房差是什么？</li>
 		<li>旅游保险有那些种类？</li>
+        <li>如何办理火车票改签退票？</li>
 	</ul>
 	</div>
 	<div class="block right">
@@ -168,13 +229,14 @@
 	<ul>
 		<li>微博：weibo.com/xuehua</li>
 		<li>邮件：xuehua@xuehua.com</li>
-		<li>地址：江苏盐城无名路123 号</li>
-
+		<li>地址：江苏盐城智能路888号</li>
+        <li>客服热线：400-888-8888</li>
+        <li>工作时间：9:00-21:00</li>
 	</ul>
 	</div>
 	
 	</div>
-	<div class="bottom">Copyright © XUEHUA 雪花旅行社| 苏ICP 备120110119 号| 旅行社经营许可证：L-YC-BK12345</div>
+	<div class="bottom">Copyright © XUEHUA 智能旅游平台| 苏ICP 备120110119 号| 旅行社经营许可证：L-YC-BK12345</div>
 	</footer>
 </body>
 </html>
